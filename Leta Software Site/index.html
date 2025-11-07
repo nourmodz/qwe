@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LETA Software</title>
+  
+  <!-- FAVICON: leta.png -->
+  <link rel="icon" type="image/png" href="assets/leta.png">
+  
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body,html{
+      width:100%;height:100%;overflow:hidden;
+      background:#000428 url('assets/background.png') center/cover no-repeat fixed;
+      position:relative;color:#fff;
+    }
+    canvas{position:absolute;top:0;left:0;z-index:1;}
+    .content{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      text-align:center;z-index:2;backdrop-filter:blur(10px);
+      padding:40px 60px;border-radius:20px;
+      background:rgba(0,0,0,0.5);
+      box-shadow:0 0 20px rgba(0,170,255,0.4);
+    }
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .logo-title img {
+      width: 50px;
+      height: 50px;
+      filter: drop-shadow(0 0 8px #00aaff);
+    }
+    .logo-title h1{
+      font-size:48px;color:#00aaff;
+      text-shadow:0 0 15px #00aaff;
+      margin:0;
+    }
+    .buttons{
+      display:flex;gap:20px;justify-content:center;margin-top:20px;
+    }
+    .buttons button{
+      padding:15px 30px;font-size:18px;font-weight:bold;
+      border:none;border-radius:10px;cursor:pointer;
+      transition:.3s;color:#fff;
+      box-shadow:0 0 12px rgba(0,170,255,0.5);
+      display:flex;align-items:center;gap:10px;
+      outline:none;
+    }
+    .buttons button:focus {
+      outline: 3px solid #00eeff;
+      outline-offset: 2px;
+    }
+    .buy{background:#0088ff;}
+    .buy:hover{background:#0066cc;transform:scale(1.05);}
+    .discord{background:#5865F2;}
+    .discord:hover{background:#4752c4;transform:scale(1.05);}
+    .icon{width:20px;height:20px;fill:currentColor;}
+
+    /* FOOTER */
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      text-align: center;
+    }
+    .footer a {
+      display: inline-block;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .footer img {
+      height: 36px;
+      filter: drop-shadow(0 0 6px rgba(0,170,255,0.5));
+      border-radius: 6px;
+    }
+    .footer a:hover {
+      transform: scale(1.1);
+    }
+    .footer a:focus img {
+      outline: 2px solid #00eeff;
+      outline-offset: 2px;
+    }
+
+    @media(max-width:600px){
+      .logo-title { gap:8px; flex-direction:column; }
+      .logo-title img { width:40px; height:40px; }
+      .logo-title h1 { font-size:32px; }
+      .buttons { flex-direction:column; align-items:center; }
+      .buttons button{font-size:16px;padding:12px 20px;gap:8px;}
+      .icon{width:18px;height:18px;}
+      .footer img { height: 30px; }
+      .footer { bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="lightningCanvas"></canvas>
+
+<div class="content">
+  <div class="logo-title">
+    <img 
+      src="assets/leta.png" 
+      alt="LETA Logo"
+      onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwYWFmZiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJzNC40OCAxMCAxMCAxMCAxMC00LjQ4IDEwLTEwUzE3LjUyIDIgMTIgMnptLTItMTVsLTUtNSAxLjQxLTEuNDFMMTAgMTQuMTdsNy41OS03LjU5TDE5IDhsLTkgOXoiLz48L3N2Zz4='"
+    >
+    <h1>LETA Software</h1>
+  </div>
+  <div class="buttons">
+    <button 
+      class="buy" 
+      onclick="window.open('https://letasoftware.sellhub.cx/', '_blank', 'noopener,noreferrer')"
+      aria-label="LETA Software'i Satın Al"
+      tabindex="0"
+    >
+      <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+      Click to Buy
+    </button>
+    <button 
+      class="discord" 
+      onclick="window.open('https://discord.gg/leta', '_blank', 'noopener,noreferrer')"
+      aria-label="LETA Discord Sunucusuna Katıl"
+      tabindex="0"
+    >
+      <svg class="icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.452 1.196 8.071 0a.05.05 0 0 1 .051.007c.101.098.226.194.248.195l.015.019a.05.05 0 0 1-.02.066 9 9 0 0 1-1.248.595l-.018.011a.05.05 0 0 0-.01.059q.355.699.818 1.329a.05.05 0 0 0 .056.019a13.3 13.3 0 0 0 3.995-2.02q.018-.015.021-.037c.279-2.985-.473-5.998-1.793-8.425a.04.04 0 0 0-.021-.018zM7.498 14.18a6.6 6.6 0 0 1-1.295-1.32.05.05 0 0 0-.063-.028l-.015-.003a4.8 4.8 0 0 1-.882.592.05.05 0 0 0-.028.05l-.006.015a5.5 5.5 0 0 0 .589.789 6.5 6.5 0 0 0 1.695.852.05.05 0 0 0 .063-.028zM9.502 14.18a6.5 6.5 0 0 0 1.695-.852 5.5 5.5 0 0 0 .589-.789l-.006-.015a.05.05 0 0 0-.028-.05 4.8 4.8 0 0 1-.882-.592l-.015-.003a.05.05 0 0 0-.063.028 6.6 6.6 0 0 1-1.295 1.32z"/>
+      </svg>
+      Join Discord
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <a 
+    href="https://cheatglobal.com" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="CheatGlobal - Resmi Site"
+  >
+    <img src="assets/cheatglobal.png" alt="CheatGlobal Logo">
+  </a>
+</div>
+
+<script>
+  const canvas = document.getElementById('lightningCanvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function drawLightning() {
+    const startX = random(0, width);
+    const startY = 0;
+    const endY = random(height * 0.5, height);
+    let x = startX, y = startY;
+
+    ctx.strokeStyle = 'rgba(0, 170, 255, 0.8)';
+    ctx.lineWidth = random(1.5, 3);
+    ctx.shadowBlur = random(10, 20);
+    ctx.shadowColor = '#00aaff';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+
+    const segments = Math.floor(random(10, 20));
+    for (let i = 0; i < segments; i++) {
+      x += random(-25, 25);
+      y += (endY - startY) / segments + random(-8, 8);
+      ctx.lineTo(x, y);
+
+      if (i > 2 && i < segments - 3 && Math.random() < 0.4) {
+        const bx = x + random(-70, 70);
+        const by = y + random(30, 100);
+        ctx.moveTo(x, y);
+        ctx.lineTo(bx, by);
+        ctx.moveTo(x, y);
+      }
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function flash() {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.fillRect(0, 0, width, height);
+
+    setTimeout(() => {
+      ctx.fillStyle = 'rgba(0, 170, 255, 0.06)';
+      ctx.fillRect(0, 0, width, height);
+    }, 50);
+  }
+
+  function animate() {
+    ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+    ctx.fillRect(0, 0, width, height);
+
+    if (Math.random() < 0.02) {
+      drawLightning();
+      flash();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  document.querySelector('.content').addEventListener('mouseenter', () => {
+    if (Math.random() < 0.6) {
+      drawLightning();
+      flash();
+    }
+  });
+
+  window.onload = () => {
+    resize();
+    animate();
+  };
+
+  window.addEventListener('resize', resize);
+</script>
+
+</body>
+</html>
